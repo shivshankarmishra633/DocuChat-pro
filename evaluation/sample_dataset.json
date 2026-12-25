@@ -1,0 +1,20 @@
+[
+  {
+    "question": "What are the core architectural stages of the DocuChat Pro retrieval pipeline?",
+    "ground_truth": "The retrieval pipeline combines BM25 keyword search and dense semantic search using BAAI/bge-small-en-v1.5 embeddings in ChromaDB, merges results via Reciprocal Rank Fusion (RRF), and reranks top candidates using cross-encoder/ms-marco-MiniLM-L-6-v2.",
+    "expected_source": "sample_architecture_guide.pdf",
+    "expected_page": 1
+  },
+  {
+    "question": "What exact response does DocuChat Pro return when the uploaded documents do not contain enough evidence?",
+    "ground_truth": "I don't know. The uploaded documents do not contain sufficient information to answer this question.",
+    "expected_source": "sample_architecture_guide.pdf",
+    "expected_page": 2
+  },
+  {
+    "question": "How are text chunks measured and split in DocuChat Pro?",
+    "ground_truth": "Text chunks are measured in tokens using tiktoken (cl100k_base) with a default chunk size of 500 tokens and configurable overlap (default 75 tokens) via LangChain's RecursiveCharacterTextSplitter, preserving 1-based page numbers.",
+    "expected_source": "sample_architecture_guide.pdf",
+    "expected_page": 1
+  }
+]

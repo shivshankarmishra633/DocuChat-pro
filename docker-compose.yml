@@ -1,0 +1,21 @@
+services:
+  docuchat-pro:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: docuchat-pro
+    ports:
+      - "8501:8501"
+    env_file:
+      - .env
+    environment:
+      - UPLOAD_DIR=/app/data/uploads
+      - CHROMA_PERSIST_DIR=/app/data/chroma
+    volumes:
+      - ./data/uploads:/app/data/uploads
+      - ./data/chroma:/app/data/chroma
+      - huggingface_cache:/app/.cache/huggingface
+    restart: unless-stopped
+
+volumes:
+  huggingface_cache:
